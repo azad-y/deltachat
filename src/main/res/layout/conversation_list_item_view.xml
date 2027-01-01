@@ -42,7 +42,6 @@
                 android:layout_marginBottom="2dp"
                 android:drawablePadding="5dp"
                 android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
                 android:singleLine="true"
                 android:textColor="?attr/conversation_list_item_contact_color"
                 tools:text="Jules Bonnot" />
