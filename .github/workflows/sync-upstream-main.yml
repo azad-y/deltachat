@@ -20,11 +20,12 @@ jobs:
           ref: main
           fetch-depth: 0
           token: ${{ secrets.DELTACHAT_MIRROR_TOKEN }}
+          persist-credentials: false
 
       - name: Fetch upstream main and tags
         run: |
           git remote add upstream https://github.com/deltachat/deltachat-android.git
-          git fetch upstream main --tags
+          git fetch upstream main '+refs/tags/*:refs/remotes/upstream/tags/*'
 
       - name: Merge upstream main
         run: |
@@ -32,7 +33,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git merge --no-edit -X theirs FETCH_HEAD
 
-      - name: Push updated main and tags
+      - name: Push updated main and upstream tags
+        env:
+          MIRROR_TOKEN: ${{ secrets.DELTACHAT_MIRROR_TOKEN }}
         run: |
-          git push origin HEAD:main
-          git push origin --tags
+          set -e
+          AUTH=$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
+          while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin "refs/remotes/upstream/tags/$tag:refs/tags/$tag"
+          done < <(git for-each-ref --format='%(refname:strip=4)' refs/remotes/upstream/tags/)
