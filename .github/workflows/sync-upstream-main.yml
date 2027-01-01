@@ -27,11 +27,15 @@ jobs:
           git remote add upstream https://github.com/deltachat/deltachat-android.git
           git fetch upstream main '+refs/tags/*:refs/remotes/upstream/tags/*'
 
-      - name: Merge upstream main
+      - name: Verify shared history and merge upstream main
         run: |
+          git merge-base HEAD upstream/main >/dev/null || {
+            echo "::error::Fork main and upstream main do not share Git history."
+            exit 1
+          }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git merge --no-edit -X theirs FETCH_HEAD
+          git merge --no-edit -X theirs upstream/main
 
       - name: Push updated main and upstream tags
         env:
