@@ -1,0 +1,38 @@
+name: Sync upstream main
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-upstream-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.DELTACHAT_MIRROR_TOKEN }}
+
+      - name: Fetch upstream main and tags
+        run: |
+          git remote add upstream https://github.com/deltachat/deltachat-android.git
+          git fetch upstream main --tags
+
+      - name: Merge upstream main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit -X theirs FETCH_HEAD
+
+      - name: Push updated main and tags
+        run: |
+          git push origin HEAD:main
+          git push origin --tags
