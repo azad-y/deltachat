@@ -35,6 +35,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import com.amulyakhare.textdrawable.TextDrawable;
 import com.b44t.messenger.DcChat;
@@ -60,10 +61,6 @@ import org.thoughtcrime.securesms.util.ViewUtil;
 
 public class ConversationListItem extends RelativeLayout
     implements BindableConversationListItem, Unbindable {
-  private static final Typeface BOLD_TYPEFACE =
-      Typeface.create("sans-serif-medium", Typeface.NORMAL);
-  private static final Typeface LIGHT_TYPEFACE = Typeface.create("sans-serif", Typeface.NORMAL);
-
   private Set<Long> selectedThreads;
   private long chatId;
   private int msgId;
@@ -135,7 +132,9 @@ public class ConversationListItem extends RelativeLayout
 
     subjectView.setVisibility(chatId == DcChat.DC_CHAT_ID_ARCHIVED_LINK ? GONE : VISIBLE);
     this.subjectView.setText(thread.getDisplayBody());
-    this.subjectView.setTypeface(state == DcMsg.DC_STATE_IN_FRESH ? BOLD_TYPEFACE : LIGHT_TYPEFACE);
+    Typeface vazirmatn = ResourcesCompat.getFont(getContext(), R.font.vazirmatn_regular);
+    this.subjectView.setTypeface(
+        Typeface.create(vazirmatn, state == DcMsg.DC_STATE_IN_FRESH ? Typeface.BOLD : Typeface.NORMAL));
     this.subjectView.setTextColor(
         state == DcMsg.DC_STATE_IN_FRESH
             ? ThemeUtil.getThemedColor(getContext(), R.attr.conversation_list_item_unread_color)
@@ -225,7 +224,7 @@ public class ConversationListItem extends RelativeLayout
     setMutedState(false);
     subjectView.setVisibility(VISIBLE);
     subjectView.setText(inviteData.getDisplaySubtitle());
-    subjectView.setTypeface(LIGHT_TYPEFACE);
+    subjectView.setTypeface(ResourcesCompat.getFont(getContext(), R.font.vazirmatn_regular));
     subjectView.setTextColor(
         ThemeUtil.getThemedColor(getContext(), R.attr.conversation_list_item_subject_color));
 
