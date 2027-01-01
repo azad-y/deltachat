@@ -5,6 +5,7 @@
         name="Signal.Text.Body"
         parent="Base.TextAppearance.AppCompat.Body1">
         <item name="android:textSize">16sp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
@@ -12,6 +13,7 @@
         name="Signal.Text.Preview"
         parent="Base.TextAppearance.AppCompat.Body2">
         <item name="android:textSize">14sp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
@@ -19,6 +21,7 @@
         name="Signal.Text.Quote"
         parent="Base.TextAppearance.AppCompat.Small">
         <item name="android:textSize">14sp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
@@ -26,6 +29,7 @@
         name="Signal.Text.Caption"
         parent="Base.TextAppearance.AppCompat.Caption">
         <item name="android:textSize">12sp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
@@ -33,6 +37,7 @@
         name="Delta.Text.UpdateHeader"
         parent="Base.TextAppearance.AppCompat.Caption">
         <item name="android:textSize">14sp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
@@ -47,6 +52,7 @@
         <item name="android:paddingLeft">8dp</item>
         <item name="android:paddingRight">8dp</item>
         <item name="android:textSize">28dp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 </resources>
