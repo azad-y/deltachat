@@ -68,12 +68,16 @@
         <item name="android:textColor">@color/white</item>
         <item name="android:textColorHint">#BFffffff</item>
         <item name="android:textSize">20dp</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
+        <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
     <style
         name="TextSecure.SubtitleTextStyle"
         parent="TextAppearance.AppCompat.Widget.ActionBar.Subtitle">
         <item name="android:textColor">#BFffffff</item>
+        <item name="fontFamily">@font/vazirmatn_regular</item>
+        <item name="android:fontFamily">@font/vazirmatn_regular</item>
     </style>
 
 
