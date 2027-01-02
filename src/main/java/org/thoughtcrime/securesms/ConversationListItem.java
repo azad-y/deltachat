@@ -134,7 +134,8 @@ public class ConversationListItem extends RelativeLayout
     this.subjectView.setText(thread.getDisplayBody());
     Typeface vazirmatn = ResourcesCompat.getFont(getContext(), R.font.vazirmatn_regular);
     this.subjectView.setTypeface(
-        Typeface.create(vazirmatn, state == DcMsg.DC_STATE_IN_FRESH ? Typeface.BOLD : Typeface.NORMAL));
+        Typeface.create(
+            vazirmatn, state == DcMsg.DC_STATE_IN_FRESH ? Typeface.BOLD : Typeface.NORMAL));
     this.subjectView.setTextColor(
         state == DcMsg.DC_STATE_IN_FRESH
             ? ThemeUtil.getThemedColor(getContext(), R.attr.conversation_list_item_unread_color)
